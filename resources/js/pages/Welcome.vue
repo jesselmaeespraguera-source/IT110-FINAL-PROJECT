@@ -12,51 +12,75 @@ defineProps<{
     }[];
 }>();
 
-// Edit these with your own details.
+// ===== REPLACE YOUR DETAILS HERE =====
 const profile = {
     name: 'Jessel Mae Ramos',
-    intro: 'Information Technology student at Caraga State University. I build web applications with Laravel and Vue.',
+    role: 'BS Information Technology student',
+    intro: 'I build websites and web apps with Laravel and Vue, and I like making things that are easy to use.',
     email: 'jesselmae.espraguera@carsu.edu.ph',
+    school: 'Caraga State University',
 };
-const skills = ['HTML', 'CSS', 'JavaScript', 'Vue', 'Laravel', 'SQL'];
+const skills = [
+    { group: 'Front end', items: ['HTML', 'CSS', 'JavaScript', 'Vue'] },
+    { group: 'Back end', items: ['PHP', 'Laravel', 'SQLite'] },
+    { group: 'Tools', items: ['Git', 'VS Code'] },
+];
+
 </script>
 
 <template>
-    <Head title="Portfolio" />
-    <div class="min-h-screen bg-white text-slate-900">
-        <header class="bg-emerald-900 text-white">
-            <div class="mx-auto max-w-4xl px-5 pt-5 pb-14">
-                <nav class="flex justify-end text-sm">
-                    <Link :href="$page.props.auth.user ? dashboard() : login()" class="underline underline-offset-4">
+    <Head :title="profile.name" />
+    <div class="min-h-screen bg-[#fff7f9] text-[#4a1d3a]">
+        <header class="bg-[#f8c8d8] text-[#4a1d3a]">
+            <div class="mx-auto max-w-5xl px-5 pt-5 pb-20">
+                <nav class="flex items-center justify-between gap-4 text-sm">
+                    <div class="flex gap-5">
+                        <a href="#projects" class="hover:underline">Projects</a>
+                        <a href="#skills" class="hover:underline">Skills</a>
+                    </div>
+                    <Link :href="$page.props.auth.user ? dashboard() : login()" class="rounded-full border border-[#4a1d3a]/40 px-4 py-1.5 hover:bg-white/50">
                         {{ $page.props.auth.user ? 'Dashboard' : 'Owner sign in' }}
                     </Link>
                 </nav>
-                <h1 class="mt-10 text-4xl font-semibold tracking-tight break-words sm:text-6xl">{{ profile.name }}</h1>
-                <p class="mt-4 max-w-xl text-lg text-emerald-100">{{ profile.intro }}</p>
-                <a :href="`mailto:${profile.email}`" class="mt-4 inline-block underline underline-offset-4">{{ profile.email }}</a>
+                <div class="mt-12 flex flex-col-reverse items-start gap-8 md:flex-row md:items-center md:justify-between">
+                    <div class="min-w-0">
+                        <p class="text-lg text-[#8a2e5c]">{{ profile.role }}, {{ profile.school }}</p>
+                        <h1 class="mt-2 text-5xl font-bold tracking-tight break-words sm:text-7xl">{{ profile.name }}</h1>
+                        <p class="mt-5 max-w-xl text-lg leading-relaxed text-[#4a1d3a]">{{ profile.intro }}</p>
+                        <a :href="`mailto:${profile.email}`" class="mt-8 inline-block rounded-full bg-[#8a2e5c] px-6 py-3 font-semibold text-white hover:bg-[#4a1d3a]">Email me</a>
+                    </div>
+                    <img src="/photo.jpg" :alt="profile.name" class="size-44 shrink-0 rounded-full border-4 border-white object-cover sm:size-64" />
+                </div>
             </div>
         </header>
 
-        <main class="mx-auto max-w-4xl space-y-12 px-5 py-12">
-            <section>
-                <h2 class="text-2xl font-semibold">Skills</h2>
-                <ul class="mt-4 flex flex-wrap gap-2">
-                    <li v-for="skill in skills" :key="skill" class="rounded-md bg-emerald-50 px-3 py-1 text-emerald-900">{{ skill }}</li>
-                </ul>
+        <main class="mx-auto max-w-5xl px-5 py-16">
+            <section id="projects">
+                <h2 class="text-3xl font-bold tracking-tight">Projects</h2>
+                <p v-if="!projects.length" class="mt-4 text-[#6e4a60]">No projects yet.</p>
+                <div class="mt-6 grid gap-5 sm:grid-cols-2">
+                    <article v-for="project in projects" :key="project.id" class="flex min-w-0 flex-col items-start rounded-2xl border border-[#f4c2d2] bg-white p-6 break-words">
+                        <span v-if="project.category" class="rounded-full bg-[#fde4ec] px-3 py-1 text-sm text-[#8a2e5c]">{{ project.category }}</span>
+                        <h3 class="mt-4 text-xl font-semibold">{{ project.title }}</h3>
+                        <p class="mt-2 flex-1 whitespace-pre-line text-[#6e4a60]">{{ project.description }}</p>
+                        <a v-if="project.project_url" :href="project.project_url" target="_blank" rel="noopener noreferrer" class="mt-4 font-semibold text-[#8a2e5c] underline underline-offset-4">View project</a>
+                    </article>
+                </div>
             </section>
 
-            <section>
-                <h2 class="text-2xl font-semibold">Projects</h2>
-                <p v-if="!projects.length" class="mt-4 text-slate-600">No projects yet.</p>
-                <article v-for="project in projects" :key="project.id" class="grid gap-1 border-b border-slate-200 py-6 sm:grid-cols-[10rem_1fr]">
-                    <p class="text-sm text-slate-500">{{ project.category }}</p>
-                    <div class="min-w-0 break-words">
-                        <h3 class="text-lg font-semibold">{{ project.title }}</h3>
-                        <p class="mt-1 whitespace-pre-line text-slate-600">{{ project.description }}</p>
-                        <a v-if="project.project_url" :href="project.project_url" target="_blank" rel="noopener noreferrer" class="mt-2 inline-block text-emerald-800 underline">View project</a>
+            <section id="skills" class="mt-20">
+                <h2 class="text-3xl font-bold tracking-tight">Skills</h2>
+                <dl class="mt-6 divide-y divide-[#f4c2d2] border-y border-[#f4c2d2]">
+                    <div v-for="skill in skills" :key="skill.group" class="grid gap-2 py-5 sm:grid-cols-[12rem_1fr]">
+                        <dt class="font-semibold">{{ skill.group }}</dt>
+                        <dd class="text-[#6e4a60]">{{ skill.items.join(', ') }}</dd>
                     </div>
-                </article>
+                </dl>
             </section>
         </main>
+
+        <footer class="border-t border-[#f4c2d2] px-5 py-8 text-center text-sm break-words text-[#6e4a60]">
+            {{ profile.name }}, {{ profile.email }}
+        </footer>
     </div>
 </template>
