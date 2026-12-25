@@ -141,3 +141,31 @@
         @apply bg-background text-foreground;
     }
 }
+
+
+
+:root:not(.dark) {
+    --background: #fff7f9;
+    --foreground: #4a1d3a;
+    --card: #ffffff;
+    --card-foreground: #4a1d3a;
+    --primary: #8a2e5c;
+    --primary-foreground: #ffffff;
+    --secondary: #fde4ec;
+    --secondary-foreground: #4a1d3a;
+    --muted: #fde4ec;
+    --muted-foreground: #6e4a60;
+    --accent: #f8c8d8;
+    --accent-foreground: #4a1d3a;
+    --border: #f4c2d2;
+    --input: #f4c2d2;
+    --ring: #d98aa9;
+    --sidebar: #fde4ec;
+    --sidebar-foreground: #4a1d3a;
+    --sidebar-primary: #8a2e5c;
+    --sidebar-primary-foreground: #ffffff;
+    --sidebar-accent: #f8c8d8;
+    --sidebar-accent-foreground: #4a1d3a;
+    --sidebar-border: #f4c2d2;
+    --sidebar-ring: #d98aa9;
+}

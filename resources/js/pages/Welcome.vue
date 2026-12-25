@@ -12,7 +12,7 @@ defineProps<{
     }[];
 }>();
 
-// ===== REPLACE YOUR DETAILS HERE =====
+
 const profile = {
     name: 'Jessel Mae Ramos',
     role: 'BS Information Technology student',
