@@ -24,13 +24,13 @@ class ProjectController extends Controller
         return $this->done('Project updated.');
     }
 
-    public function store(ProjectRequest $request): RedirectResponse 
+    public function store(ProjectRequest $request): RedirectResponse
     {
-        project::create($request->  validated());
+        Project::create($request->validated());
 
         return $this->done('project added.');
     }
-    
+
     public function destroy(Project $project): RedirectResponse
     {
         $project->delete();

@@ -15,8 +15,8 @@ class ProjectRequest extends FormRequest
     {
         return [
             'title' => ['required',  'string', 'max:100'],
-            'description'=> ['required', 'string', 'max:1000'],
-            'category'=> ['nullable', 'string', 'max:50'],
+            'description' => ['required', 'string', 'max:1000'],
+            'category' => ['nullable', 'string', 'max:50'],
             'project_url' => ['nullable', 'url:http,https', 'max:255'],
         ];
     }
