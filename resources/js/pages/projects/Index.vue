@@ -19,7 +19,12 @@ defineOptions({
 });
 
 const config = defaultConfig();
-const form = useForm({ title: '', description: '', category: '', project_url: '' });
+const form = useForm({
+    title: '',
+    description: '',
+    category: '',
+    project_url: '',
+});
 const editingId = ref<number | null>(null);
 const formKey = ref(0); // changing this gives a fresh FormKit form
 
@@ -52,7 +57,10 @@ function save() {
 
 function remove(project: Project) {
     if (confirm(`Delete "${project.title}"?`)) {
-        router.delete(destroy(project.id).url, { preserveScroll: true, onSuccess: resetForm });
+        router.delete(destroy(project.id).url, {
+            preserveScroll: true,
+            onSuccess: resetForm,
+        });
     }
 }
 
@@ -68,9 +76,16 @@ const fields = [
     <Head title="Manage Projects" />
     <div class="grid gap-8 p-4 lg:grid-cols-2">
         <section>
-            <h1 class="mb-4 text-xl font-semibold">{{ editingId ? 'Edit project' : 'Add project' }}</h1>
+            <h1 class="mb-4 text-xl font-semibold">
+                {{ editingId ? 'Edit project' : 'Add project' }}
+            </h1>
             <FormKitProvider :config="config">
-                <FormKit :key="formKey" type="form" :actions="false" @submit="save">
+                <FormKit
+                    :key="formKey"
+                    type="form"
+                    :actions="false"
+                    @submit="save"
+                >
                     <FormKit
                         v-for="field in fields"
                         :key="field.name"
@@ -78,15 +93,27 @@ const fields = [
                         :type="field.type"
                         :name="field.name"
                         :label="field.label"
-                        :errors="form.errors[field.name] ? [form.errors[field.name]!] : []"
+                        :errors="
+                            form.errors[field.name]
+                                ? [form.errors[field.name]!]
+                                : []
+                        "
                         outer-class="mb-4"
                         label-class="mb-1 block text-sm font-medium"
                         input-class="w-full rounded-md border border-input bg-background px-3 py-2"
                         messages-class="mt-1 text-sm text-red-600"
                     />
                     <div class="flex gap-2">
-                        <Button type="submit" :disabled="form.processing">{{ editingId ? 'Save changes' : 'Add project' }}</Button>
-                        <Button v-if="editingId" type="button" variant="outline" @click="resetForm">Cancel</Button>
+                        <Button type="submit" :disabled="form.processing">{{
+                            editingId ? 'Save changes' : 'Add project'
+                        }}</Button>
+                        <Button
+                            v-if="editingId"
+                            type="button"
+                            variant="outline"
+                            @click="resetForm"
+                            >Cancel</Button
+                        >
                     </div>
                 </FormKit>
             </FormKitProvider>
@@ -94,16 +121,34 @@ const fields = [
 
         <section>
             <h2 class="mb-4 text-xl font-semibold">Saved projects</h2>
-            <p v-if="!projects.length" class="text-muted-foreground">No projects yet. Add your first one with the form.</p>
+            <p v-if="!projects.length" class="text-muted-foreground">
+                No projects yet. Add your first one with the form.
+            </p>
             <ul class="divide-y">
-                <li v-for="project in projects" :key="project.id" class="flex items-start justify-between gap-3 py-3">
+                <li
+                    v-for="project in projects"
+                    :key="project.id"
+                    class="flex items-start justify-between gap-3 py-3"
+                >
                     <div class="min-w-0 break-words">
                         <p class="font-medium">{{ project.title }}</p>
-                        <p class="text-sm text-muted-foreground">{{ project.category }}</p>
+                        <p class="text-sm text-muted-foreground">
+                            {{ project.category }}
+                        </p>
                     </div>
                     <div class="flex gap-2">
-                        <Button size="sm" variant="outline" @click="edit(project)">Edit</Button>
-                        <Button size="sm" variant="destructive" @click="remove(project)">Delete</Button>
+                        <Button
+                            size="sm"
+                            variant="outline"
+                            @click="edit(project)"
+                            >Edit</Button
+                        >
+                        <Button
+                            size="sm"
+                            variant="destructive"
+                            @click="remove(project)"
+                            >Delete</Button
+                        >
                     </div>
                 </li>
             </ul>

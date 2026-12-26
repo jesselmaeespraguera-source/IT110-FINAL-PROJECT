@@ -20,7 +20,6 @@ composer run dev
 
 Open http://localhost:8000.Personal Portfolio with Admin Dashboard
 
-
 ## Database
 
 SQLite, stored in `database/database.sqlite`. Tables: `users` (with an `is_owner` column) and `projects` (`title`, `description`, `category`, `project_url`).
@@ -46,4 +45,3 @@ Public portfolio:
 Dashboard (Manage Projects):
 
 ![Dashboard](screenshots/dashboard.png)
-
