@@ -142,8 +142,6 @@
     }
 }
 
-
-
 :root:not(.dark) {
     --background: #fff7f9;
     --foreground: #4a1d3a;

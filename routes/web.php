@@ -15,8 +15,9 @@ Route::middleware(['auth', 'verified'])->group(function () {
 
     // Owner only
     Route::resource('projects', ProjectController::class)
-        ->only(['index', 'store', 'update', 'destroy'])
+        ->only(['index','store', 'update', 'destroy'])
         ->middleware('can:manage-projects');
 });
 
 require __DIR__.'/settings.php';
+
