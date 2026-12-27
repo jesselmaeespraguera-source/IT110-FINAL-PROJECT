@@ -3,7 +3,7 @@ Personal Portfolio with Admin Dashboard
 IT 110 Final Project: Caraga State University
 Name: Jessel Mae Ramos
 Repository: https://github.com/jesselmaeespraguera-source/IT110-FINAL-PROJECT
-Video demonstration: PASTE YOUR VIDEO LINK HERE
+Video demonstration: https://drive.google.com/file/d/1Fvnvx15FD-tDMzf2ucYdPJx2nvmW8G5c/view?usp=drive_link
 
 A public portfolio with a private dashboard where the owner adds, edits and deletes projects.
 Built with Laravel, Vue (Inertia), FormKit, Laravel Form Requests and SQLite.
